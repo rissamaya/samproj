@@ -1,0 +1,55 @@
+{% extends 'authority/authority_home.html' %}
+{% block body %}
+  <div class="container mt-5">
+    <h3 class="mb-4">My Sent Complaints</h3>
+
+    <!-- Date Filter Inputs -->
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label for="fromDate" class="form-label">From Date</label>
+        <input type="date" id="fromDate" class="form-control">
+      </div>
+      <div class="col-md-4">
+        <label for="toDate" class="form-label">To Date</label>
+        <input type="date" id="toDate" class="form-control">
+      </div>
+    </div>
+
+    <!-- Complaints Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover" id="complaintTable">
+        <thead class="table-light">
+          <tr>
+            <th>Sl. No.</th>
+            <th>From</th>
+            <th>Date</th>
+            <th>Complaint</th>
+            <th>Status</th>
+              <th>Reply</th>
+
+          </tr>
+        </thead>
+       <tbody>
+          {% for i in data %}
+          <tr>
+            <td class="text-center fw-bold">{{ forloop.counter }}</td>
+            <td>{{ i.AUTHUSER.name }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.complaint }}</td>
+            <td>{{ i.status }}</td>
+                      <td>
+                          {% if i.status == 'pendinng' %}
+                              <a href="/myapp/send_reply_police_get/{{ i.id }}" class="btn btn-info">Reply</a>
+                          {% else %}
+                          {{ i.reply }}
+                          {% endif %}
+                      </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+{% endblock %}

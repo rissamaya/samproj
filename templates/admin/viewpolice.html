@@ -1,0 +1,51 @@
+{% extends 'admin/adminindex.html' %}
+{% block body %}
+
+
+<div class="container-fluid mt-4">
+  <h2 class="text-center mb-4">Police Records</h2>
+
+{#  <div class="card shadow p-3">#}
+{#    <div class="table-responsive">#}
+      <table id="complaintTable" class="table table-striped table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Photo</th>
+            <th>Phone No</th>
+            <th>Post</th>
+            <th>Place</th>
+            <th>Pin</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.name }}</td>
+            <td>{{ i.email }}</td>
+            <td><img src="{{ i.photo }}" alt="Photo" style="height: 60px; width: 80px; border-radius: 6px;"></td>
+            <td>{{ i.phoneno }}</td>
+            <td>{{ i.post }}</td>
+            <td>{{ i.place }}</td>
+            <td>{{ i.pin }}</td>
+            <td>
+              <a href="/myapp/editpolice_get/{{ i.id }}#a" class="btn btn-sm btn-primary">Edit</a>
+              <a href="/myapp/deletepolice_get/{{ i.id }}" class="btn btn-sm btn-danger"
+                 onclick="return confirm('Are you sure you want to delete this record?');">
+                 Delete
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+{#    </div>#}
+{#  </div>#}
+</div>
+
+
+{% endblock %}

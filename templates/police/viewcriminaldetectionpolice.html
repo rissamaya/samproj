@@ -1,0 +1,303 @@
+{#{% extends 'police/policeindex.html' %}#}
+{#{% block body %}#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>criminal detections</title>#}
+{##}
+{##}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h3 class="mb-4">View criminal detections</h3>#}
+{##}
+{#    <!-- Date Filter Inputs -->#}
+{#    <div class="row mb-3">#}
+{#      <div class="col-md-4">#}
+{#        <label for="fromDate" class="form-label">From Date</label>#}
+{#        <input type="date" id="fromDate" class="form-control">#}
+{#      </div>#}
+{#      <div class="col-md-4">#}
+{#        <label for="toDate" class="form-label">To Date</label>#}
+{#        <input type="date" id="toDate" class="form-control">#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Complaints Table -->#}
+{#    <div class="table-responsive">#}
+{#      <table class="table table-bordered table-hover" id="complaintTable">#}
+{#        <thead class="table-light">#}
+{##}
+{#          <tr>#}
+{#            <th>Sl. No.</th>#}
+{#            <th>Name</th>#}
+{#            <th>Place</th>#}
+{#            <th>Photo</th>#}
+{#            <th>Time</th>#}
+{#            <th>Status</th>#}
+{##}
+{#          </tr>#}
+{#        </thead>#}
+{#        <tbody>#}
+{#        {% for i in data %}#}
+{#          <!-- Sample Data Row -->#}
+{#          <tr>#}
+{#            <td>{{ forloop.counter }}</td>#}
+{#            <td>{{ i.name }}</td>#}
+{#            <td>{{ i.place }}</td>#}
+{#            <td>{{ i.photo }}</td>#}
+{#            <td>{{ i.time }}</td>#}
+{#            <td>{{ i.status }}</td>#}
+{##}
+{##}
+{##}
+{##}
+{#          <td>#}
+{#            {% if e.status == "pending" %}#}
+{#              <span class="badge bg-warning text-dark">Pending</span>#}
+{#            {% elif e.status == "approved" %}#}
+{#              <span class="badge bg-success">Approved</span>#}
+{#            {% elif e.status == "rejected" %}#}
+{#              <span class="badge bg-danger">Rejected</span>#}
+{#            {% endif %}#}
+{#          </td>#}
+{#          <td>#}
+{#            {% if e.status == "pending" %}#}
+{#              <a href="/myapp/approve_event/{{ e.id }}" class="btn btn-sm btn-success">Approve</a>#}
+{#              <a href="/myapp/Reject_event/{{ e.id }}" class="btn btn-sm btn-danger">Reject</a>#}
+{#            {% else %}#}
+{#              <em>No actions</em>#}
+{#            {% endif %}#}
+{#          </td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{##}
+{#        </tbody>#}
+{#      </table>#}
+{#    </div>#}
+{#  </div>#}
+
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{##}
+{#  <script>#}
+{#    // Extend DataTables with custom date filtering#}
+{#    $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {#}
+{#      const min = document.getElementById('fromDate').value;#}
+{#      const max = document.getElementById('toDate').value;#}
+{#      const dateStr = data[1]; // Date is column index 1#}
+{#      const date = new Date(dateStr);#}
+{##}
+{#      const minDate = min ? new Date(min) : null;#}
+{#      const maxDate = max ? new Date(max) : null;#}
+{##}
+{#      if ((!minDate || date >= minDate) && (!maxDate || date <= maxDate)) {#}
+{#        return true;#}
+{#      }#}
+{#      return false;#}
+{#    });#}
+{##}
+{#    // Initialize DataTable and bind filter events#}
+{#    $(document).ready(function () {#}
+{#      const table = $('#complaintTable').DataTable({#}
+{#        pageLength: 5#}
+{#      });#}
+{##}
+{#      $('#fromDate, #toDate').on('change', function () {#}
+{#        table.draw();#}
+{#      });#}
+{#    });#}
+{#  </script>#}
+
+{#  <style>#}
+{#    body {#}
+{#      background: #f4f6f9;#}
+{#      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;#}
+{#    }#}
+{#    .table-container {#}
+{#      max-width: 1100px;#}
+{#      margin: auto;#}
+{#    }#}
+{#    h2 {#}
+{#      font-weight: bold;#}
+{#      letter-spacing: 1px;#}
+{#    }#}
+{#    table {#}
+{#      border-radius: 8px;#}
+{#      overflow: hidden;#}
+{#    }#}
+{#    thead th {#}
+{#      font-size: 15px;#}
+{#      text-transform: uppercase;#}
+{#      letter-spacing: 0.5px;#}
+{#    }#}
+{#    tbody tr:hover {#}
+{#      background-color: #f1f1f1;#}
+{#      transition: 0.3s;#}
+{#    }#}
+{#    .img-thumbnail {#}
+{#      border: 2px solid #dee2e6;#}
+{#      border-radius: 6px;#}
+{#      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);#}
+{#    }#}
+{#  </style>#}
+
+
+
+{#<style>#}
+{#    body {#}
+{#      background: #f4f6f9;#}
+{#      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;#}
+{#    }#}
+{#    .table-container {#}
+{#      max-width: 1100px;#}
+{#      margin: auto;#}
+{#    }#}
+{#    h2 {#}
+{#      font-weight: bold;#}
+{#      letter-spacing: 1px;#}
+{#    }#}
+{#    table {#}
+{#      border-radius: 8px;#}
+{#      overflow: hidden;#}
+{#    }#}
+{#    thead th {#}
+{#      font-size: 15px;#}
+{#      text-transform: uppercase;#}
+{#      letter-spacing: 0.5px;#}
+{#    }#}
+{#    tbody tr:hover {#}
+{#      background-color: #f1f1f1;#}
+{#      transition: 0.3s;#}
+{#    }#}
+{#    .img-thumbnail {#}
+{#      border: 2px solid #dee2e6;#}
+{#      border-radius: 6px;#}
+{#      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);#}
+{#    }#}
+{#  </style>#}
+{##}
+{##}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% extends 'police/policeindex.html' %}
+{% block body %}
+
+<div class="container mt-5">
+    <h3 class="mb-4 text-center">View Criminal Detections</h3>
+
+    <!-- Date Filter Inputs -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-3">
+            <label for="fromDate" class="form-label fw-bold">From Date</label>
+            <input type="date" id="fromDate" class="form-control rounded-pill border-secondary">
+        </div>
+        <div class="col-md-3">
+            <label for="toDate" class="form-label fw-bold">To Date</label>
+            <input type="date" id="toDate" class="form-control rounded-pill border-secondary">
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card shadow-sm rounded-4">
+        <div class="card-body p-3">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0" id="complaintTable" style="border-radius: 8px; overflow: hidden;">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sl. No.</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                            <a href="{{ i.photo }}"> <img src="{{ i.photo }}" alt="photo" width="50" height="50"></a></td>
+                            <td>{{ i.CRIMINAL.criminalname }}</td>
+                            <td>{{ i.time }}</td>
+                            <td>{{ i.date }}</td>
+
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h3 {
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #000;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #007BFF;
+        box-shadow: 0 0 5px rgba(0,123,255,0.2);
+    }
+
+    table {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    thead th {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    tbody tr:hover {
+        background-color: #f1f1f1;
+        transition: 0.3s;
+    }
+
+    td img {
+        max-height: 70px;
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+</style>
+
+{% endblock %}
+
+
+
+
+

@@ -1,0 +1,681 @@
+{#{% extends 'police/policehome.html' %}#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>addcriminal</title>#}
+{#</head>#}
+{##}
+{#{% block body %}#}
+{#<body>#}
+{#<form action="/myapp/addcriminal_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">#}
+{#    {% csrf_token %}#}
+{#  <table class= "table table-bordered">#}
+{#    <tr>#}
+{#      <th>criminalname</th>#}
+{#      <td><label for="criminalname"></label>#}
+{#      <input type="text" name="criminalname" id="textfield"required class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>photo</th>#}
+{#      <td><label for="photo"></label>#}
+{#      <input type="file" name="photo" id="fileField" required class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>identification</th>#}
+{#      <td><label for="identification"></label>#}
+{#      <input type="text" name="identification" id="textfield3"required class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>dob</th>#}
+{#      <td><label for="dob"></label>#}
+{#      <input type="date" name="dob" id="textfield4" required class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>offense</th>#}
+{#      <td><label for="offense"></label>#}
+{#      <input type="text" name="offense" id="textfield5" required class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>height</th>#}
+{#      <td><label for="height"></label>#}
+{#      <input type="text" name="height" id="textfield6" required class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>weight</th>#}
+{#      <td><label for="weight"></label>#}
+{#      <input type="text" name="weight" id="textfield7"required class="form-control" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>gender</th>#}
+{#      <td><label for="gender"></label>#}
+{#        <p>#}
+{#          <label>#}
+{#            <input type="radio" name="gender" value="male" id="RadioGroup1_0"checked />#}
+{#            male</label>#}
+{#          <br />#}
+{#          <label>#}
+{#            <input type="radio" name="gender" value="female" id="RadioGroup1_1" />#}
+{#            female</label>#}
+{#          <br />#}
+{#          <label>#}
+{#            <input type="radio" name="gender" value="other" id="RadioGroup1_2" />#}
+{#            other</label>#}
+{#          <br />#}
+{#      </p></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th>phoneno</th>#}
+{#      <td><label for="phoneno"></label>#}
+{#      <input type="text" name="phoneno" id="textfield9" required class="form-control"/></td>#}
+{#    </tr>#}
+{#    <tr align="center">#}
+{#    <td colspan="2"> <input type="submit" name="button" id="button" value="Add" class="btn btn-primary"/>#}
+{#    </td>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+{#{% extends 'police/indexpolice.html' %}#}
+{#{% block body %}#}
+{##}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Add Criminal</title>#}
+{#    <style>#}
+{#      body {#}
+{#        font-family: Arial, sans-serif;#}
+{#        background: #f4f7fa;#}
+{#        padding: 20px;#}
+{#      }#}
+{##}
+{#      h2 {#}
+{#        text-align: center;#}
+{#        margin-bottom: 20px;#}
+{#        color: #333;#}
+{#      }#}
+{##}
+{#      form {#}
+{#        max-width: 700px;#}
+{#        margin: 0 auto;#}
+{#        background: #fff;#}
+{#        padding: 25px;#}
+{#        border-radius: 10px;#}
+{#        box-shadow: 0 4px 10px rgba(0,0,0,0.1);#}
+{#      }#}
+{##}
+{#      table {#}
+{#        width: 100%;#}
+{#        border-collapse: collapse;#}
+{#      }#}
+{##}
+{#      th {#}
+{#        text-align: left;#}
+{#        padding: 12px;#}
+{#        background: #007BFF;#}
+{#        color: white;#}
+{#        width: 30%;#}
+{#        border-radius: 5px 0 0 5px;#}
+{#      }#}
+{##}
+{#      td {#}
+{#        padding: 12px;#}
+{#      }#}
+{##}
+{#      input[type="text"],#}
+{#      input[type="date"],#}
+{#      input[type="file"] {#}
+{#        width: 95%;#}
+{#        padding: 8px;#}
+{#        border-radius: 5px;#}
+{#        border: 1px solid #ccc;#}
+{#      }#}
+{##}
+{#      input[type="radio"] {#}
+{#        margin-right: 8px;#}
+{#      }#}
+{##}
+{#      .btn-primary {#}
+{#        background: #007BFF;#}
+{#        color: white;#}
+{#        padding: 10px 20px;#}
+{#        border: none;#}
+{#        border-radius: 6px;#}
+{#        cursor: pointer;#}
+{#        transition: 0.3s;#}
+{#        font-size: 16px;#}
+{#      }#}
+{##}
+{#      .btn-primary:hover {#}
+{#        background: #0056b3;#}
+{#      }#}
+{##}
+{#      tr:last-child td {#}
+{#        text-align: center;#}
+{#      }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{#  <h2>Add Criminal Record</h2>#}
+{#  <form action="/myapp/addcriminal_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">#}
+{#    {% csrf_token %}#}
+{#    <table>#}
+{#      <tr>#}
+{#        <th>Criminal Name</th>#}
+{#        <td><input type="text" name="criminalname" id="textfield" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Photo</th>#}
+{#        <td><input type="file" name="photo" id="fileField" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Identification</th>#}
+{#        <td><input type="text" name="identification" id="textfield3" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Date of Birth</th>#}
+{#        <td><input type="date" name="dob" id="textfield4" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Offense</th>#}
+{#        <td><input type="text" name="offense" id="textfield5" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Height</th>#}
+{#        <td><input type="text" name="height" id="textfield6" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Weight</th>#}
+{#        <td><input type="text" name="weight" id="textfield7" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Gender</th>#}
+{#        <td>#}
+{#          <label><input type="radio" name="gender" value="male" checked /> Male</label><br />#}
+{#          <label><input type="radio" name="gender" value="female" /> Female</label><br />#}
+{#          <label><input type="radio" name="gender" value="other" /> Other</label>#}
+{#        </td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Phone No</th>#}
+{#        <td><input type="text" name="phoneno" id="textfield9" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <td colspan="2">#}
+{#          <input type="submit" name="button" id="button" value="Add" class="btn-primary"/>#}
+{#        </td>#}
+{#      </tr>#}
+{#    </table>#}
+{#  </form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+
+
+
+{#{% extends 'police/indexpolice.html' %}#}
+{#{% block body %}#}
+{##}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Add Criminal</title>#}
+{#  <style>#}
+{#    body {#}
+{#      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;#}
+{#      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);#}
+{#      padding: 40px;#}
+{#      margin: 0;#}
+{#    }#}
+{##}
+{#    h2 {#}
+{#      text-align: center;#}
+{#      margin-bottom: 25px;#}
+{#      color: #222;#}
+{#      font-size: 26px;#}
+{#      letter-spacing: 1px;#}
+{#    }#}
+{##}
+{#    form {#}
+{#      max-width: 750px;#}
+{#      margin: 0 auto;#}
+{#      background: #fff;#}
+{#      padding: 30px;#}
+{#      border-radius: 15px;#}
+{#      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);#}
+{#      transition: 0.3s ease;#}
+{#    }#}
+{##}
+{#    form:hover {#}
+{#      transform: translateY(-5px);#}
+{#      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);#}
+{#    }#}
+{##}
+{#    table {#}
+{#      width: 100%;#}
+{#      border-collapse: collapse;#}
+{#    }#}
+{##}
+{#    th {#}
+{#      text-align: left;#}
+{#      padding: 14px;#}
+{#      background: #007BFF;#}
+{#      color: white;#}
+{#      width: 30%;#}
+{#      border-radius: 6px 0 0 6px;#}
+{#      font-weight: 500;#}
+{#    }#}
+{##}
+{#    td {#}
+{#      padding: 14px;#}
+{#      background: #f9f9f9;#}
+{#      border-radius: 0 6px 6px 0;#}
+{#    }#}
+{##}
+{#    input[type="text"],#}
+{#    input[type="date"],#}
+{#    input[type="file"] {#}
+{#      width: 95%;#}
+{#      padding: 10px;#}
+{#      border-radius: 6px;#}
+{#      border: 1px solid #ccc;#}
+{#      outline: none;#}
+{#      font-size: 15px;#}
+{#      transition: all 0.3s ease;#}
+{#    }#}
+{##}
+{#    input[type="text"]:focus,#}
+{#    input[type="date"]:focus,#}
+{#    input[type="file"]:focus {#}
+{#      border-color: #007BFF;#}
+{#      box-shadow: 0 0 6px rgba(0, 123, 255, 0.5);#}
+{#    }#}
+{##}
+{#    input[type="radio"] {#}
+{#      margin-right: 6px;#}
+{#    }#}
+{##}
+{#    label {#}
+{#      font-size: 15px;#}
+{#      color: #333;#}
+{#      cursor: pointer;#}
+{#    }#}
+{##}
+{#    .btn-primary {#}
+{#      background: #007BFF;#}
+{#      color: white;#}
+{#      padding: 12px 28px;#}
+{#      border: none;#}
+{#      border-radius: 8px;#}
+{#      cursor: pointer;#}
+{#      transition: 0.3s ease;#}
+{#      font-size: 16px;#}
+{#      font-weight: bold;#}
+{#    }#}
+{##}
+{#    .btn-primary:hover {#}
+{#      background: #0056b3;#}
+{#      transform: scale(1.05);#}
+{#    }#}
+{##}
+{#    tr:last-child td {#}
+{#      text-align: center;#}
+{#      background: none;#}
+{#    }#}
+{#  </style>#}
+{#</head>#}
+{#<body>#}
+{#  <h2>➕ Add Criminal Record</h2>#}
+{#  <form action="/myapp/addcriminal_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">#}
+{#    {% csrf_token %}#}
+{#    <table>#}
+{#      <tr>#}
+{#        <th>Criminal Name</th>#}
+{#        <td><input type="text" name="criminalname" id="textfield" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Photo</th>#}
+{#        <td><input type="file" name="photo" id="fileField" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Identification</th>#}
+{#        <td><input type="text" name="identification" id="textfield3" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Date of Birth</th>#}
+{#        <td><input type="date" name="dob" id="textfield4" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Offense</th>#}
+{#        <td><input type="text" name="offense" id="textfield5" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Height</th>#}
+{#        <td><input type="text" name="height" id="textfield6" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Weight</th>#}
+{#        <td><input type="text" name="weight" id="textfield7" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Gender</th>#}
+{#        <td>#}
+{#          <label><input type="radio" name="gender" value="male" checked /> Male</label><br />#}
+{#          <label><input type="radio" name="gender" value="female" /> Female</label><br />#}
+{#          <label><input type="radio" name="gender" value="other" /> Other</label>#}
+{#        </td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Phone No</th>#}
+{#        <td><input type="text" name="phoneno" id="textfield9" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <td colspan="2">#}
+{#          <input type="submit" name="button" id="button" value="Add" class="btn-primary"/>#}
+{#        </td>#}
+{#      </tr>#}
+{#    </table>#}
+{#  </form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+
+
+
+
+
+
+
+
+{#{% extends 'police/policeindex.html' %}#}
+{#{% block body %}#}
+{##}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Add Criminal</title>#}
+{#  <style>#}
+{#    body {#}
+{#      font-family: Arial, sans-serif;#}
+{#      background: #f4f7fa;#}
+{#      padding: 20px;#}
+{#    }#}
+{##}
+{#    h2 {#}
+{#      text-align: center;#}
+{#      margin-bottom: 25px;#}
+{#      color: #222;#}
+{#      font-size: 24px;#}
+{#    }#}
+{##}
+{#    form {#}
+{#      max-width: 750px;#}
+{#      margin: 0 auto;#}
+{#      background: #fff;#}
+{#      padding: 25px;#}
+{#      border-radius: 12px;#}
+{#      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);#}
+{#    }#}
+{##}
+{#    table {#}
+{#      width: 100%;#}
+{#      border-collapse: separate;#}
+{#      border-spacing: 0 10px; /* spacing between rows */#}
+{#    }#}
+{##}
+{#    th {#}
+{#      text-align: left;#}
+{#      padding: 12px;#}
+{#      background: #007BFF;#}
+{#      color: white;#}
+{#      width: 35%;#}
+{#      border-top-left-radius: 6px;#}
+{#      border-bottom-left-radius: 6px;#}
+{#      font-weight: 500;#}
+{#      vertical-align: middle;#}
+{#    }#}
+{##}
+{#    td {#}
+{#      padding: 12px;#}
+{#      background: #f9f9f9;#}
+{#      border-top-right-radius: 6px;#}
+{#      border-bottom-right-radius: 6px;#}
+{#    }#}
+{##}
+{#    input[type="text"],#}
+{#    input[type="date"],#}
+{#    input[type="file"] {#}
+{#      width: 95%;#}
+{#      padding: 9px;#}
+{#      border-radius: 6px;#}
+{#      border: 1px solid #ccc;#}
+{#      font-size: 14px;#}
+{#      transition: border-color 0.3s, box-shadow 0.3s;#}
+{#    }#}
+{##}
+{#    input[type="text"]:focus,#}
+{#    input[type="date"]:focus,#}
+{#    input[type="file"]:focus {#}
+{#      border-color: #007BFF;#}
+{#      box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);#}
+{#      outline: none;#}
+{#    }#}
+{##}
+{#    input[type="radio"] {#}
+{#      margin-right: 6px;#}
+{#    }#}
+{##}
+{#    label {#}
+{#      font-size: 14px;#}
+{#      color: #333;#}
+{#      cursor: pointer;#}
+{#    }#}
+{##}
+{#    .btn-primary {#}
+{#      background: #007BFF;#}
+{#      color: white;#}
+{#      padding: 10px 25px;#}
+{#      border: none;#}
+{#      border-radius: 6px;#}
+{#      cursor: pointer;#}
+{#      transition: background 0.3s, transform 0.2s;#}
+{#      font-size: 16px;#}
+{#    }#}
+{##}
+{#    .btn-primary:hover {#}
+{#      background: #0056b3;#}
+{#      transform: translateY(-2px);#}
+{#    }#}
+{##}
+{#    tr:last-child td {#}
+{#      text-align: center;#}
+{#      background: none;#}
+{#    }#}
+{#  </style>#}
+{#</head>#}
+{#<body>#}
+{#  <h2>Add Criminal Record</h2>#}
+{#  <form action="/myapp/addcriminal_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">#}
+{#    {% csrf_token %}#}
+{#    <table>#}
+{#      <tr>#}
+{#        <th>Criminal Name</th>#}
+{#        <td><input type="text" name="criminalname" id="textfield" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Photo</th>#}
+{#        <td><input type="file" name="photo" id="fileField" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Identification</th>#}
+{#        <td><input type="text" name="identification" id="textfield3" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Date of Birth</th>#}
+{#        <td><input type="date" name="dob" id="textfield4" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Offense</th>#}
+{#        <td><input type="text" name="offense" id="textfield5" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Height</th>#}
+{#        <td><input type="text" name="height" id="textfield6" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Weight</th>#}
+{#        <td><input type="text" name="weight" id="textfield7" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Gender</th>#}
+{#        <td>#}
+{#          <label><input type="radio" name="gender" value="male" checked /> Male</label><br />#}
+{#          <label><input type="radio" name="gender" value="female" /> Female</label><br />#}
+{#          <label><input type="radio" name="gender" value="other" /> Other</label>#}
+{#        </td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <th>Phone No</th>#}
+{#        <td><input type="text" name="phoneno" id="textfield9" required /></td>#}
+{#      </tr>#}
+{#      <tr>#}
+{#        <td colspan="2">#}
+{#          <input type="submit" name="button" id="button" value="Add" class="btn-primary"/>#}
+{#        </td>#}
+{#      </tr>#}
+{#    </table>#}
+{#  </form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+
+
+{% extends 'police/policeindex.html' %}
+{% block body %}
+
+<div class="container mt-5">
+  <div class="card shadow-lg rounded-4 p-4" style="max-width: 800px; margin: auto; background-color: #fff;">
+    <h2 class="text-center mb-4" style="font-weight: 700; color: #222; font-size: 28px;">Add Criminal Record</h2>
+
+    <form action="/myapp/addcriminal_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+      {% csrf_token %}
+      <table style="width: 100%; border-collapse: separate; border-spacing: 0 12px;">
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Criminal Name</th>
+          <td><input type="text" name="criminalname" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Photo</th>
+          <td><input type="file" name="photo" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Identification</th>
+          <td><input type="text" name="identification" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Date of Birth</th>
+          <td><input type="date" name="dob" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Offense</th>
+          <td><input type="text" name="offense" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Height</th>
+          <td><input type="text" name="height" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Weight</th>
+          <td><input type="text" name="weight" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Gender</th>
+          <td>
+            <div class="d-flex gap-3">
+              <label><input type="radio" name="gender" value="male" checked /> Male</label>
+              <label><input type="radio" name="gender" value="female" /> Female</label>
+              <label><input type="radio" name="gender" value="other" /> Other</label>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Phone No</th>
+          <td><input type="text" name="phoneno" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <td colspan="2" class="text-center">
+            <input type="submit" value="Add Criminal" class="btn btn-darkorange px-5 py-2"/>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+<style>
+  body {
+    background: #f4f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .form-control {
+    width: 95%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .form-control:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 6px rgba(0,123,255,0.2);
+    outline: none;
+  }
+
+  .btn-darkorange {
+    background-color: #ff8c00;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+    border: none;
+  }
+
+  .btn-darkorange:hover {
+    background-color: #e07b00;
+    transform: translateY(-2px);
+  }
+
+  th {
+    font-weight: 500;
+    font-size: 15px;
+    color: #333;
+  }
+
+  td label {
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+
+{% endblock %}
+
+
+
+

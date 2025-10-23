@@ -1,0 +1,62 @@
+{% extends 'admin/adminindex.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>editpolice</title>
+</head>
+<body>
+<form method="post" action="/myapp/editpolice_post/">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ data.id }}">
+
+  <table class="table table-bordered">
+    <tr>
+      <td>Name</td>
+      <td>
+      <input type="text" value="{{ data.name }}" name="name"  class="form-control"/></td>
+    </tr>
+    <tr>
+      <td>Place</td>
+      <td>
+      <input type="text"  value ="{{ data.place}}" name="place"   class="form-control"/></td>
+    </tr>
+    <tr>
+      <td>Post</td>
+      <td>
+      <input type="text" value="{{ data.post }}" name="post"  class="form-control"/></td>
+    </tr>
+    <tr>
+      <td>Pin</td>
+      <td>
+      <input type="text" value="{{ data.pin }}" name="pin"   class="form-control"/></td>
+    </tr>
+    <tr>
+      <td>Phone No</td>
+        <td><input type="text" value="{{ data.phoneno }}" name="phoneno"   class="form-control"/></td>
+
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td>
+      <input type="text" value="{{ data.email  }}" name="email"   class="form-control"></td>
+    </tr>
+      <tr>
+          <td>Photo</td>
+          <td><img src="{{ data.photo }}" height="100px" width="100px"><br>
+            <input type="file" name="photo" id="photo"  /></td>
+      </tr>
+{#      <div class="form-group">#}
+{#            <label for="photo">Photo</label>#}
+{#          <img src="{{ data.photo }}" height="100px" width="100px"><br>#}
+{#            <input type="file" name="photo" id="photo"  />#}
+{#        </div>#}
+    <tr>
+      <td>&nbsp;</td>
+      <td><input type="submit" name="button"  value="Update"class="btn btn-info" /></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

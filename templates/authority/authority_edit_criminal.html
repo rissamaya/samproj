@@ -1,0 +1,111 @@
+{% extends 'authority/authority_home.html' %}
+{% block body %}
+
+<div class="container mt-5">
+  <div class="card shadow-lg rounded-4 p-4" style="max-width: 800px; margin: auto; background-color: #fff;">
+    <h2 class="text-center mb-4" style="font-weight: 700; color: #222; font-size: 28px;">Add Criminal Record</h2>
+
+    <form action="/myapp/authority_edit_criminal_post/" method="post" enctype="multipart/form-data" name="form1" id="form1">
+      {% csrf_token %}
+      <table style="width: 100%; border-collapse: separate; border-spacing: 0 12px;">
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Criminal Name</th>
+          <td><input type="text" name="criminalname" value="{{ data.criminalname }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Photo</th>
+          <td><img src="{{ data.photo }}" height="100px" width="100px"><br> <input type="file" name="photo" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Identification</th>
+          <td><input type="text" name="identification" value="{{ data.identification }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Date of Birth</th>
+          <td><input type="date" name="dob" value="{{ data.dob }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Offense</th>
+          <td><input type="text" name="offense" value="{{ data.offense }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Height</th>
+          <td><input type="text" name="height" value="{{ data.height }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Weight</th>
+          <td><input type="text" name="weight" value="{{ data.weight }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Gender</th>
+          <td>
+            <div class="d-flex gap-3">
+              <label><input type="radio" name="gender" {% if data.gender == "male" %}checked{% endif %} value="male"  /> Male</label>
+              <label><input type="radio" {% if data.gender == "female" %}checked{% endif %} name="gender" value="female" /> Female</label>
+              <label><input type="radio" {% if data.gender == "other" %}checked{% endif %} name="gender" value="other" /> Other</label>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th style="width: 30%; text-align: left; padding: 12px; background: #f1f1f1; border-radius: 6px;">Phone No</th>
+          <td><input type="text" name="phoneno"  value="{{ data.phoneno }}" required class="form-control"/></td>
+        </tr>
+        <tr>
+          <td colspan="2" class="text-center">
+            <input type="submit" value="Edit Criminal" class="btn btn-darkorange px-5 py-2"/>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+<style>
+  body {
+    background: #f4f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .form-control {
+    width: 95%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .form-control:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 6px rgba(0,123,255,0.2);
+    outline: none;
+  }
+
+  .btn-darkorange {
+    background-color: #ff8c00;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+    border: none;
+  }
+
+  .btn-darkorange:hover {
+    background-color: #e07b00;
+    transform: translateY(-2px);
+  }
+
+  th {
+    font-weight: 500;
+    font-size: 15px;
+    color: #333;
+  }
+
+  td label {
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+
+{% endblock %}
